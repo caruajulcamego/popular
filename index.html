@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Radio Frecuencia Popular</title>
+  <link rel="icon" type="image/png" href="img/logofrecuencia.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="manifest" href="manifest.json">
+ <meta name="theme-color" content="#ff6600">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Íconos FontAwesome -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <!-- Estilos generales -->
+  
+  <!-- Estilos solo del reproductor -->
+  <style>
+    /* Root variables */
+:root {
+  --orange: #008B8B; /* color principal naranja */
+  --dark: #006400; /* color secundario oscuro */
+  --accent: #FF8C00; /* color acento amarillo */
+  --bg: #ffb800; /* degradado inicial */
+  --card: #fff7ee; /* fondo de tarjetas */
+  --panel: #f3f3f3; /* fondo paneles */
+  --font: 'Montserrat', sans-serif; /* fuente principal */
+}
+
+/* Box sizing para todos */
+* {
+  box-sizing: border-box; /* incluye padding y border en ancho/alto */
+}
+
+/* Body */
+body {
+  margin: 0; /* elimina margen del body */
+  font-family: var(--font); /* aplica la fuente global */
+  background: linear-gradient(90deg, var(--bg) 0%, #ffa800 100%); /* fondo degradado */
+  color: #222; /* color de texto principal */
+  -webkit-font-smoothing: antialiased; /* suaviza la fuente en webkit */
+  -moz-osx-font-smoothing: grayscale; /* suaviza la fuente en firefox */
+}
+
+/* Contenedor principal */
+.wrap {
+  width: 1100px; /* ancho máximo recomendado */
+  max-width: 96%; /* ancho responsivo */
+  margin: 20px auto 80px; /* centrado vertical y horizontal */
+  background: #fff; /* fondo blanco del contenedor */
+  border-radius: 8px; /* esquinas redondeadas */
+  box-shadow: 0 6px 18px rgba(0,0,0,.12); /* sombra suave */
+  overflow: hidden; /* recorta elementos desbordantes */
+  padding-bottom: 30px; /* espacio interior inferior */
+}
+
+/* Topbar */
+.topbar {
+  background: #ADD8E6; /* fondo oscuro */
+  color: #fff; /* texto blanco */
+  display: flex; /* layout horizontal */
+  justify-content: space-between; /* espacio entre items */
+  align-items: center; /* centra verticalmente */
+  padding: 8px 18px; /* padding interno */
+}
+
+/* Fecha */
+.fecha {
+  background: #800000; /* fondo amarillo */
+  color: fff; /* texto oscuro */
+  padding: 6px 10px; /* padding pequeño */
+  font-weight: 700; /* negrita */
+  border-radius: 6px; /* radio pequeño */
+  font-size: 12px; /* tamaño de fuente */
+}
+
+/* Reloj caja */
+.reloj-box {
+  display: flex; /* flex para reloj y texto */
+  align-items: center; /* centrar vertical */
+  gap: 12px; /* separación entre elementos */
+}
+
+/* Tarjeta del reloj */
+.reloj-card {
+  background: #00FA9A; /* fondo claro */
+  padding: 8px; /* padding interno */
+  border-radius: 8px; /* esquinas redondeadas */
+  display: flex; /* layout horizontal */
+  gap: 10px; /* separación entre canvas y texto */
+  align-items: center; /* centra vertical */
+  box-shadow: 0 3px 8px rgba(0,0,0,.08); /* sombra sutil */
+
+}
+
+/* Canvas del reloj (tamaño fijo) */
+#clock {
+  width: 85px; /* ancho del canvas */
+  height: 85px; /* alto del canvas */
+  border-radius: 50%; /* círculo */
+  background: linear-gradient(180deg,#fff,#eee); /* fondo sutil */
+  border: 5px solid #2b3b4a; /* borde oscuro */
+  display: block; /* display block */
+}
+
+/* Texto digital del reloj */
+.clock-label {
+  font-size: 20px; /* tamaño pequeño */
+  color: #800080; /* color del texto */
+  font-weight: 600; /* semi-negrita */
+}
+
+/* Subtexto reloj */
+.clock-sub {
+  font-size: 15px; /* tamaño pequeño */
+  color: #800000; /* color gris */
+  font-weight: 600; /* semi-negrita */
+}
+
+/* Header: logo y contacto */
+.header {
+  display: flex; /* layout horizontal */
+  gap: 16px; /* separación entre logo y contacto */
+  padding: 18px; /* padding interior */
+  align-items: center; /* centrar vertical */
+  background: linear-gradient(90deg,#fff5eb,#fff); /* fondo suave */
+}
+
+/* Logo (imagen de fondo) */
+.logo {
+  width: 600px; /* ancho del logo */
+  max-width: 35%; /* ancho máximo relativo */
+  min-width: 200px; /* ancho mínimo */
+  height: 100px; /* alto fijo */
+  background-image: url('../img/RADIO.jpg'); /* ruta por defecto (reemplaza) */
+  background-size: cover; /* cubre todo el espacio */
+  background-position: center; /* centrado */
+  border-radius: 6px; /* radio esquinas */
+}
+
+/* Contacto (lado derecho del header) */
+.contacto {
+  flex: 1; /* ocupa el resto del espacio */
+  display: flex; /* layout horizontal */
+  justify-content: flex-end; /* alinea a la derecha */
+  align-items: center; /* centra vertical */
+  gap: 20px; /* separación */
+}
+
+/* Teléfono en header */
+.contacto .tel {
+  background: var(--dark); /* fondo oscuro */
+  color: #fff; /* texto blanco */
+  padding: 12px 16px; /* padding interno */
+  border-radius: 6px; /* radio */
+  font-weight: 600; /* negrita */
+
+}
+
+/* Brand title */
+.brand-title {
+  font-size: 18px; /* tamaño del título */
+  font-weight: 700; /* negrita */
+  color: #B22222; /* color oscuro */
+}
+
+/* Brand subtitle */
+.brand-sub {
+  font-size: 15px; /* tamaño del subtítulo */
+  color: #0000FF; /* color gris */
+  font-weight: 700; /* negrita */
+}
+
+/* Imagen y texto debajo del logo */
+.brand-below {
+  display: flex; /* layout horizontal */
+  gap: 8px; /* separación */
+  align-items: center; /* centra items */
+  margin-top: 6px; /* espacio superior */
+}
+
+/* Imagen debajo del logo */
+.below-img {
+  width: 100px; /* ancho de la imagen */
+  height: 56px; /* alto de la imagen */
+  object-fit: cover; /* recorta manteniendo proporción */
+  border-radius: 8px; /* radio */
+}
+
+/* Texto debajo de la imagen */
+.below-text {
+  font-size: 12px; /* tamaño pequeño */
+  color: #008B8B; /* color gris oscuro */
+  font-weight: 700; /* negrita */
+}
+
+/* Main grid layout */
+.main {
+  display: grid; /* usa grid */
+  grid-template-columns: 1fr 1fr 320px; /* 3 columnas */
+  gap: 18px; /* espacio entre columnas */
+  padding: 18px; /* padding interno */
+  align-items: start; /* alinear al inicio */
+}
+
+/* Card genérica */
+.card {
+  background: #D3D3D3; /* fondo tarjeta */
+  padding: 16px; /* padding interno */
+  border-radius: 12px; /* radio */
+  box-shadow: 0 4px 10px rgba(0,0,0,.06); /* sombra leve */
+}
+
+/* Hero / slider */
+.hero {
+  grid-column: 1 / span 3; /* ocupa las 3 columnas */
+  border-radius: 12px; /* radio */
+  overflow: hidden; /* recorta overflow */
+  display: flex; /* layout horizontal para overlay botones */
+  gap: 12px; /* separación */
+  align-items: center; /* centra vertical */
+  padding: 12px; /* padding */
+  position: relative; /* para botones absolute */
+}
+
+/* Contenedor de slides */
+.hero .slides {
+  flex: 1; /* ocupa todo el espacio */
+  position: relative; /* relativo para slides absolute */
+  height: 380px; /* alto fijo */
+  border-radius: 12px; /* radio */
+  overflow: hidden; /* recorta imágenes */
+}
+
+/* Slide individual */
+.slide {
+  position: absolute; /* apiladas */
+  inset: 0; /* ocupa todo */
+  opacity: 0; /* oculto por defecto */
+  transition: opacity .7s ease-in-out; /* transición */
+  background-size: cover; /* cubre el área */
+  background-position: center; /* centrado */
+}
+
+/* Slide activo */
+.slide.active {
+  opacity: 1; /* visible */
+}
+
+/* Botones del slider */
+.slider-btn {
+  position: absolute; /* sobre el slider */
+  top: 50%; /* centro vertical */
+  transform: translateY(-50%); /* ajustar vertical */
+  background: rgba(0,0,0,.4); /* fondo semitransparente */
+  color: yellow; /* color blanco */
+  background: #20B2AA;
+  border: none; /* sin borde */
+  width: 40px; /* ancho */
+  height: 40px; /* alto */
+  border-radius: 50%; /* círculo */
+  display: flex; /* flex para icono */
+  align-items: center; /* centrar icono */
+  justify-content: center; /* centrar icono */
+  cursor: pointer; /* pointer */
+  z-index: 20; /* por encima */
+}
+
+/* Boton prev a la izquierda */
+.slider-btn.prev {
+  left: 16px; /* separación izquierda */
+}
+
+/* Boton next a la derecha */
+.slider-btn.next {
+  right: 16px; /* separación derecha */
+}
+
+/* Player (col izq) */
+.player {
+  display: flex; /* layout vertical */
+  flex-direction: column; /* columnas apiladas */
+  gap: 12px; /* separación entre elementos */
+  align-items: center; /* centrar items */
+  padding: 20px; /* padding interno */
+  border-radius: 12px; /* radio */
+  background: linear-gradient(180deg,#778899,#6B8E23); /* fondo oscuro degradado */
+  color: #fff; /* texto blanco */
+  text-align: center; /* centrar texto */
+  min-height: 300px; /* altura mínima */
+}
+
+/* Cover circular */
+.player .cover {
+  width: 160px; /* ancho cover */
+  height: 160px; /* alto cover */
+  border-radius: 50%; /* círculo */
+  background-size: cover; /* cubre */
+  background-position: center; /* centrado */
+  border: 6px solid rgba(255,255,255,.08); /* borde suave */
+  box-shadow: 0 8px 20px rgba(0,0,0,.3); /* sombra */
+}
+
+/* Title del player */
+.player .title {
+  font-weight: 700; /* negrita */
+  margin-top: 6px; /* espacio superior */
+}
+
+/* Controls */
+.controls {
+  display: flex; /* layout horizontal */
+  gap: 10px; /* separación */
+  align-items: center; /* centrar vertical */
+  margin-top: 8px; /* margen arriba */
+}
+
+/* Botones de controls */
+.controls button {
+  background: transparent; /* fondo transparente */
+  border: 0; /* sin borde */
+  color: #fff; /* iconos blancos */
+  font-size: 20px; /* tamaño icono */
+  cursor: pointer; /* cursor pointer */
+}
+
+/* Volumen box */
+.vol {
+  display: flex; /* layout horizontal */
+  align-items: center; /* centrar vertical */
+  gap: 8px; /* separación */
+  padding: 6px 8px; /* padding */
+  border-radius: 30px; /* radio */
+  background: rgba(255,255,255,.06); /* fondo translúcido */
+}
+
+/* Range del volumen */
+.vol input[type=range] {
+  width: 110px; /* ancho */
+}
+
+/* Social icons */
+.socials {
+  display: flex; /* layout horizontal */
+  gap: 12px; /* separación */
+  justify-content: center; /* centra horizontal */
+  margin-top: 10px; /* margen superior */
+}
+
+/* Iconos sociales */
+.socials a {
+  background: #fff; /* fondo blanco */
+  padding: 10px; /* padding */
+  border-radius: 50%; /* círculo */
+  display: inline-flex; /* inline flex */
+  align-items: center; /* centrar */
+  justify-content: center; /* centrar */
+  color: var(--dark); /* color icono */
+  text-decoration: none; /* sin subrayado */
+}
+
+/* Chip Live / Frecuencia */
+.live-chip {
+  display: flex; /* layout horizontal */
+  gap: 6px; /* separación */
+  align-items: center; /* centrar */
+  margin-top: 8px; /* margen superior */
+}
+
+/* Live texto */
+.live-text {
+  font-size: 14px; /* tamaño */
+  color: blue; /* color */
+  font-weight: 700; /* negrita */
+}
+
+/* Frecuencia */
+.freq {
+  background: rgba(255,255,255,.06); /* fondo translúcido */
+  padding: 6px 10px; /* padding */
+  border-radius: 20px; /* radio */
+  font-weight: 700; /* negrita */
+  color: #fff; /* color */
+}
+
+/* Contenido centro: saludos */
+.saludos {
+  max-height: 450px; /* altura maxima */
+  overflow: auto; /* scroll si excede */
+  padding: 8px; /* padding */
+  border-radius: 6px; /* radio */
+  background: linear-gradient(180deg,#fff4d8,#fff2d1); /* fondo amarillento */
+}
+
+/* Form de saludos */
+.form {
+  display: flex; /* layout vertical */
+  flex-direction: column; /* apila verticalmente */
+  gap: 8px; /* separación */
+  margin-top: 8px; /* margen superior */
+}
+
+/* Inputs y textarea */
+.form input,
+.form textarea {
+  padding: 10px; /* padding interno */
+  border-radius: 6px; /* radio */
+  border: 2px solid #ffd07a; /* borde amarillo */
+  font-weight: 600; /* semi-negrita */
+  resize: none; /* no permitir resize en textarea */
+}
+
+/* Botones del formulario */
+.form-actions {
+  display: flex; /* layout horizontal */
+  gap: 8px; /* separación */
+}
+
+/* Botón primario */
+.btn-primary {
+  background: var(--dark); /* fondo oscuro */
+  color: #fff; /* texto blanco */
+  padding: 10px; /* padding */
+  border-radius: 6px; /* radio */
+  border: 0; /* sin borde */
+  cursor: pointer; /* cursor pointer */
+}
+
+/* Botón peligro (limpiar) */
+.btn-danger {
+  background: #e74c3c; /* rojo */
+  color: #fff; /* texto blanco */
+  padding: 10px; /* padding */
+  border-radius: 6px; /* radio */
+  border: 0; /* sin borde */
+  cursor: pointer; /* cursor pointer */
+}
+
+/* Mensaje del formulario */
+.form-msg {
+  color: #d00; /* color de error */
+  margin-top: 6px; /* margen superior */
+  font-weight: 700; /* negrita */
+}
+
+/* Elemento de saludo */
+.saludo-item {
+  border: 4px solid #e3a700; /* borde amarillo oscuro */
+  padding: 12px; /* padding */
+  margin: 10px 0; /* margen vertical */
+  border-radius: 6px; /* radio */
+  background: #fff3d6; /* fondo */
+  font-weight: 600; /* semi-negrita */
+}
+
+/* Panel derecho imagen */
+.panel-right img,
+.fan-img {
+  width: 100%; /* ancho completo */
+  border-radius: 10px; /* radio */
+  object-fit: cover; /* ajusta la imagen */
+}
+
+/* Contenedor principal de la sección extra (video + promo) */
+.main.extra {
+  display: grid;                 /* Usamos grid para organizar columnas */
+  grid-template-columns: 1fr 1fr;/* Dos columnas iguales (puedes poner más si necesitas) */
+  gap: 20px;                     /* Espacio entre columnas */
+  margin: 20px 0;                /* Margen arriba y abajo */
+}
+
+/* Tarjeta general para el video */
+.card.video {
+  background: #fff;              /* Fondo blanco para contraste */
+  border-radius: 8px;            /* Esquinas redondeadas */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Sombra ligera */
+  padding: 15px;                 /* Espaciado interno */
+  grid-column: 1 / span 2;       /* Ocupa las 2 columnas completas */
+}
+
+/* Título del video */
+.card.video h4 {
+  font-size: 18px;               /* Tamaño de fuente */
+  margin-bottom: 10px;           /* Espacio debajo del título */
+  color: #ff6600;                /* Color naranja (combina con tu tema) */
+  display: flex;                 /* Para alinear icono y texto */
+  align-items: center;           /* Centrar verticalmente el ícono */
+  gap: 8px;                      /* Espacio entre ícono y texto */
+}
+
+/* Estilos para el video */
+#galeriaVideo {
+  width: 50%;                   /* Ocupar todo el ancho del contenedor */
+  height: auto;                  /* Mantener proporción del video */
+  border-radius: 8px;            /* Esquinas redondeadas en el video */
+  outline: none;                 /* Quitar borde de foco */
+  background: #000;              /* Fondo negro cuando el video no carga */
+}
+
+/* Responsive: en pantallas pequeñas el grid se apila */
+@media (max-width: 768px) {
+  .main.extra {
+    grid-template-columns: 1fr;  /* Solo una columna en móviles */
+  }
+  .card.video {
+    grid-column: auto;           /* Se ajusta automáticamente */
+  }
+}
+
+
+/* Promo image */
+.promo-img {
+  width: 100%; /* ancho completo */
+  border-radius: 8px; /* radio */
+}
+
+/* Boton app */
+.btn-app {
+  display: inline-block; /* inline block */
+  background: #00a859; /* verde */
+  color: #fff; /* texto blanco */
+  padding: 10px 12px; /* padding */
+  border-radius: 6px; /* radio */
+  text-decoration: none; /* sin subrayado */
+  margin-top: 10px; /* margen superior */
+}
+
+/* Footer */
+footer {
+  padding: 26px; /* padding */
+  text-align: center; /* centrar texto */
+  color: #fff; /* texto blanco */
+  background: linear-gradient(90deg,#ff8f00,#ff6d00); /* degradado pie */
+  margin-top: 20px; /* margen superior */
+}
+
+
+/* estilos menu y submenus */
+
+/* =============================== */
+/* Barra principal de navegación   */
+/* =============================== */
+/* Barra principal */
+nav.topnav {
+  background: #ff6600;          /* Fondo naranja */
+  display: flex;                /* Usa flexbox para alinear los items */
+  justify-content: flex-start;  /* 🔹 Los coloca juntos a la izquierda (antes space-around los separaba mucho) */
+  align-items: center;          /* Centra los items verticalmente */
+  padding: 8px 15px;            /* 🔹 Espaciado interno de la barra (alto más bajo) */
+  position: relative;           /* Necesario para posicionar el menú hamburguesa y submenús */
+}
+
+/* Cada item del menú */
+.menu-item {
+  position: relative;           /* Necesario para que el submenu se ubique debajo */
+  margin-right: 10px;           /* 🔹 Espacio entre botones (ajusta a tu gusto) */
+}
+
+/* Enlaces principales */
+.menu-item > a {
+  color: #fff;                  /* Texto blanco */
+  text-decoration: none;        /* Quita subrayado */
+  padding: 6px 12px;            /* 🔹 Espacio interno (más compacto que antes) */
+  display: block;               /* Hace que toda el área sea clickeable */
+  font-weight: 600;             /* Texto en negrita */
+  font-size: 15px;              /* 🔹 Texto un poco más pequeño para que no abulte */
+  line-height: 1.2;             /* 🔹 Reduce la altura de línea */
+  border-radius: 4px;           /* Bordes ligeramente redondeados */
+}
+
+/* Hover sobre enlaces */
+.menu-item > a:hover {
+  background: rgba(255, 255, 255, 0.2);  /* Fondo blanco semitransparente */
+  border-radius: 6px;
+}
+
+/* Submenús */
+.submenu {
+  display: none;                /* 🔹 Oculto por defecto */
+  position: absolute;           /* Se posiciona debajo del padre */
+  top: 100%;                    /* Justo debajo del enlace principal */
+  left: 0;
+  background: #fff;
+  min-width: 160px;             /* 🔹 Un poco más compacto */
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Sombra ligera */
+  padding: 0;                   /* Sin padding extra */
+  z-index: 1000;                /* Encima del resto */
+}
+
+/* Enlaces dentro del submenu */
+.submenu a {
+  padding: 6px 12px;            /* 🔹 Más pequeño y compacto */
+  display: block;
+  color: #222;
+  text-decoration: none;
+  font-size: 14px;              /* 🔹 Texto más pequeño */
+}
+
+.submenu a:hover {
+  background: #f2f2f2;          /* Fondo gris claro en hover */
+}
+
+/* Mostrar submenu en hover */
+.menu-item:hover > .submenu {
+  display: block;
+}
+
+/* Botón hamburguesa (oculto en escritorio) */
+.hamburger {
+  display: none;                /* No se muestra en PC */
+  font-size: 22px;              /* Icono más pequeño */
+  color: #fff;
+  cursor: pointer;
+  margin-left: auto;            /* Lo manda a la derecha */
+}
+
+/* Responsive (móvil) */
+@media (max-width: 768px) {
+  nav.topnav {
+    flex-wrap: wrap;            /* Permite que los items se apilen */
+    justify-content: space-between;
+  }
+
+  .menu-item {
+    width: 100%;                /* Cada item ocupa el ancho total */
+    margin: 0;                  /* Quita separación entre ellos */
+  }
+
+  .submenu {
+    position: static;           /* Submenús se abren dentro del flujo */
+    box-shadow: none;           /* Sin sombra */
+  }
+
+  .hamburger {
+    display: block;             /* 🔹 Se muestra solo en móvil */
+  }
+
+  /* Ocultar menú por defecto en móvil */
+  .topnav .menu-item {
+    display: none;
+  }
+
+  /* Mostrar menú cuando se activa con JS */
+  .topnav.active .menu-item {
+    display: block;
+  }
+}
+/* Responsive: pantallas pequeñas */
+@media (max-width: 1000px) {
+  .main {
+    grid-template-columns: 1fr; /* una columna */
+    padding: 12px; /* padding reducido */
+  }
+  .hero {
+    height: auto; /* altura automática */
+  }
+  .player {
+    min-height: auto; /* sin altura minima */
+  }
+  nav.topnav {
+    flex-wrap: wrap; /* permitir wrap */
+  }
+  .logo {
+    width: 140px; /* logo más pequeño */
+    height: 70px; /* alto más pequeño */
+  }
+}
+
+/* ======= FOOTER ======= */
+footer {
+    background: #222;           /* Fondo negro oscuro */
+    color: white;               /* Texto blanco */
+    margin-top: 20px;           /* Espacio arriba */
+}
+.footer-container {
+    display: flex;              /* Elementos en fila */
+    flex-wrap: wrap;            /* Salta a otra línea en pantallas pequeñas */
+    justify-content: space-around; /* Espaciados uniformes */
+    padding: 20px;              /* Espaciado interno */
+}
+.footer-container div {
+    flex: 1;                    /* Cada bloque ocupa mismo ancho */
+    min-width: 200px;           /* No se hace más chico de 200px */
+    margin: 10px;               /* Espaciado entre bloques */
+}
+.footer-bottom {
+    background: #111;           /* Fondo aún más oscuro */
+    text-align: center;         /* Texto centrado */
+    padding: 10px;              /* Espaciado interno */
+    font-size: 14px;            /* Texto más pequeño */
+}
+.footer-bottom i {
+    margin-right: 5px;          /* Separación entre icono y texto */
+}
+
+/* Contenedor de la sección portada */
+.portada {
+    width: 90%;                 /* Ocupa el 90% del ancho */
+    margin: 30px auto;          /* Centrado con márgenes */
+}
+
+.titulo-seccion {
+    font-size: 24px;            /* Texto grande */
+    font-weight: bold;          /* Negrita */
+    border-bottom: 2px solid red; /* Línea roja debajo */
+    padding-bottom: 5px;        /* Espacio debajo del texto */
+    margin-bottom: 20px;        /* Espacio hacia abajo */
+}
+
+.portada-grid {
+    display: grid;              /* Diseño en cuadrícula */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+                                /* Se ajusta automáticamente en columnas */
+    gap: 20px;                  /* Espacio entre tarjetas */
+}
+
+.portada-card {
+    background: #fff;           /* Fondo blanco */
+    border-radius: 8px;         /* Bordes redondeados */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* Sombra ligera */
+    overflow: hidden;           /* Nada sobresale */
+    transition: transform 0.3s ease; /* Efecto suave al mover */
+}
+
+.portada-card:hover {
+    transform: translateY(-5px); /* Se levanta un poco al pasar el mouse */
+}
+
+.portada-card img {
+    width: 100%;                /* Imagen ocupa todo el ancho */
+    height: 180px;              /* Alto fijo */
+    object-fit: cover;          /* Ajuste sin deformar */
+}
+
+.portada-card h3 {
+    font-size: 16px;            /* Texto mediano */
+    padding: 10px;              /* Espaciado interno */
+    color: #000;                /* Negro */
+    line-height: 1.4;           /* Espaciado entre líneas */
+}
+
+.fechas {
+    font-size: 13px;            /* Texto más pequeño */
+    color: blue;                /* Gris oscuro */
+    padding: 0 10px 10px;       /* Espaciado alrededor */
+    font-weight: 600;           /*texto en negrita*/
+}
+
+ .reproductor-radio {
+  background: #222;
+  color: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 400px;
+  margin: auto;
+  text-align: center;
+  font-family: sans-serif;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  text-align: center;
+  overflow: hidden;
+  box-shadow: 0 0 20px #ff004c;
+}
+
+.reproductor-radio marquee {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #00ffcc;
+}
+
+.reproductor-radio h3#tituloCancion {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: yellow;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.controles button {
+  background: #444;
+  color: #fff;
+  border: none;
+  margin: 5px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.controles button:hover {
+  background: #00cc99;
+}
+
+.tiempo {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+#progreso,
+#volumen {
+  width: 50%;
+  margin: 8px 0;
+  height: 6px;
+  background: blue;
+  border-radius: 5px;
+  outline: none;
+  appearance: none;
+}
+
+#progreso::-webkit-slider-thumb,
+#volumen::-webkit-slider-thumb {
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  background: #00cc99;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  margin-top: -4px;
+}
+
+#progreso::-moz-range-thumb,
+#volumen::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  background: #00cc99;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.titulo-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.titulo-marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: desplazamiento 10s linear infinite;
+}
+
+@keyframes desplazamiento {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f4f4;
+  color: #333;
+  line-height: 1.3;
+  padding: 10px;
+}
+
+/* ENCABEZADO */
+header {
+  background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  padding: 10px 20px;
+
+}
+
+.logo-redes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo-redes img {
+  width: 200px;
+  border-radius: 100px;
+}
+
+.redes {
+  text-align: right;
+}
+
+.redes p {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.redes a img {
+  width: 36px;
+  margin-left: 10px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  border-radius: 50%;
+  background: #fff;
+  padding: 5px;
+}
+
+.redes a img:hover {
+  transform: scale(1.1);
+  filter: brightness(1.3);
+  box-shadow: 0 0 10px #fff;
+}
+
+/* MENÚ DE NAVEGACIÓN */
+.menu {
+  background: linear-gradient(to right, #1e3c72, #2a5298);
+  padding: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  z-index: 1000;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  position: relative;
+}
+
+.menu ul li {
+  position: relative;
+}
+
+.menu ul li a {
+  display: block;
+  padding: 15px 25px;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.menu ul li:hover > a {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  border-radius: 4px;
+}
+
+.menu ul li ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #1c2a48;
+  display: none;
+  min-width: 180px;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.menu ul li:hover ul {
+  display: block;
+}
+
+.menu ul li ul li a {
+  padding: 12px 20px;
+  color: #eee;
+  font-size: 14px;
+  text-align: left;
+}
+
+.menu ul li ul li a:hover {
+  background: #0e76a8;
+  color: #fff;
+  border-radius: 4px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SLIDER */
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  position: relative;
+  display: none;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain; /* Muestra la imagen completa sin distorsión */
+}
+
+.descripcion {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 10px;
+  font-size: 1.2rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.4);
+  color: white;
+  font-size: 2rem;
+  padding: 8px 16px;
+  cursor: pointer;
+  border: none;
+  z-index: 1;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* GALERÍA */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.galeria img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.galeria img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* PIE DE PÁGINA */
+footer {
+  background: #111;
+  color: #ccc;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+}
+
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .logo-redes {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .redes {
+    text-align: center;
+    margin-top: 15px;
+  }
+
+  .menu ul {
+    flex-direction: column;
+  }
+
+  .reproductor audio {
+    width: 100%;
+  }
+
+  /* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .menu ul {
+    flex-direction: column;
+  }
+
+  .tiempo {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+  </style>
+
+</head>
+<body>
+
+  <!-- ENCABEZADO: Logo + Redes Sociales -->
+  <header>
+    <div class="logo-redes">
+      <img src="micro especial.jpg" alt="Logo Radio">
+      <div class="redes">
+
+        <!-- REPRODUCTOR PROFESIONAL -->
+        <div class="reproductor-radio">
+    <marquee behavior="scroll" direction="left">🎙️ Radio en Vivo | Radio Frecuencia Popular</marquee>
+    <h3 id="tituloCancion" title="Canción actual">Canción actual</h3>
+
+
+    <div class="titulo-marquee">
+  <span id="tituloCancion">Canción actual</span>
+</div>
+
+    <div class="controles">
+      <button id="anteriorBtn"><i class="fas fa-step-backward"></i></button>
+      <button id="playBtn"><i class="fas fa-play"></i></button>
+      <button id="pauseBtn" style="display: none;"><i class="fas fa-pause"></i></button>
+      <button id="siguienteBtn"><i class="fas fa-step-forward"></i></button>
+    </div>
+
+    <div class="tiempo">
+      <span id="tiempoActual">00:00</span>
+      <span id="duracionTotal">00:00</span>
+    </div>
+
+    <input type="range" id="progreso" min="0" max="100" value="0">
+    <input type="range" id="volumen" min="0" max="1" step="0.01" value="1">
+
+    <div class="controles">
+      <button id="transmitirBtn">🔴 Transmitir en Vivo</button>
+      <button id="localBtn">🎵 Música Local</button>
+    </div>
+
+    <audio id="audioPlayer" preload="auto"></audio>
+  </div>
+
+        <p>Encuéntranos en las redes sociales</p>
+        <div>
+          <a href="https://www.facebook.com/tu_pagina" target="_blank"><img src="facebook.png" alt="Facebook" width="40"></a>
+          <a href="https://www.tiktok.com/ronalcaruajulca7" target="_blank"><img src="tictok.png" alt="TikTok" width="40"></a>
+          <a href="https://wa.me/926188249" target="_blank"><img src="whatsapp.png" alt="WhatsApp" width="40"></a>
+          <a href="https://www.youtube.com/channel/caruajulcamegoronal@gmial.com" target="_blank"><img src="youtube.png" alt="YouTube" width="40"></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ PRINCIPAL -->
+  <nav class="menu">
+  <ul>
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#">Programación</a>
+      <ul>
+        <li><a href="turno.mañana.html">Mañana</a></li>
+        <li><a href="turno.tarde.html">Tarde</a></li>
+        <li><a href="turno.noche.html">Noche</a></li>
+        <li><a href="fines.semana.html">Fines de Semana</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Noticias</a>
+      <ul>
+        <li><a href="#">Locales</a></li>
+        <li><a href="#">Regionales</a></li>
+        <li><a href="#">Internacionales</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Multimedia</a>
+      <ul>
+        <li><a href="#">Fotos</a></li>
+        <li><a href="#">Videos</a></li>
+        <li><a href="#">Entrevistas</a></li>
+      </ul>
+    
+</nav>
+
+  <!-- SLIDER DE IMÁGENES -->
+  <div class="slider">
+  <div class="slides">
+    <div class="slide active">
+      <img src="micro.jpg" alt="Slide 1">
+      <div class="descripcion">¡Radio frecuencia popular la mejor de la musica las 24 horas al dia 104 .8 fm !</div>
+    </div>
+    <div class="slide">
+      <img src="micro1.jpg" alt="Slide 2">
+      <div class="descripcion">Lo mejor de la música en vivo</div>
+    </div>
+    <div class="slide">
+      <img src="cabina1.jpg" alt="Slide 3">
+      <div class="descripcion">Conéctate todos los días</div>
+    </div>
+  </div>
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+</div>
+
+  <!-- GALERÍA DE FOTOS -->
+  <div class="galeria">
+    <img src="micro especial.jpg" alt="Foto 1">
+    <img src="micro y consola.jpg" alt="Foto 2">
+    <img src="consola1.jpg" alt="Foto 3">
+    <img src="consola.jpg" alt="Foto 4">
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    &copy; 2025 Radio Frecuencia Popular. Todos los derechos reservados. <br>
+    Diseñado por Ronal Caruajulca<br>
+    Dirección: Av. los andes N°998, Chongoyape - Perú | Cel:  926 188 249
+  </footer>
+
+  <!-- Script del reproductor -->
+  <script src="reproductor.js"></script>
+   <script src="slider.js"></script>
+
+     <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(() => console.log("SW registrado"))
+    .catch(err => console.log("Error SW:", err));
+}
+</script>
+   </script>
+</body>
+</html>
